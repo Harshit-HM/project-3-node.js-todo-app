@@ -11,15 +11,16 @@ stages:
 variables:
   DOCKER_TLS_CERTDIR: ""
   DOCKER_BUILDKIT: "0"
-  IMAGE_NAME: "$DOCKER_USERNAME/node-todo-cicd"
+  IMAGE_NAME: "${DOCKER_USERNAME}/node-todo-cicd"
 
 build_and_push:
   stage: build_push
   script:
     - docker --version
-    - docker build -t $IMAGE_NAME:latest .
+    - echo "IMAGE_NAME=${IMAGE_NAME}"
+    - docker build -t "${IMAGE_NAME}:latest" .
     - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
-    - docker push $IMAGE_NAME:latest
+    - docker push "${IMAGE_NAME}:latest"
   only:
     - main
 
@@ -32,10 +33,10 @@ deploy:
     - chmod 600 ~/.ssh/ec2.pem
   script:
     - ssh -o StrictHostKeyChecking=no -i ~/.ssh/ec2.pem ubuntu@$EC2_HOST "
-        docker pull $IMAGE_NAME:latest &&
+        docker pull ${IMAGE_NAME}:latest &&
         docker stop node-app || true &&
         docker rm node-app || true &&
-        docker run -d -p 8000:8000 --name node-app $IMAGE_NAME:latest
+        docker run -d -p 8000:8000 --name node-app ${IMAGE_NAME}:latest
       "
   only:
     - main
