@@ -93,11 +93,11 @@ npm test
 A Dockerfile was created to containerize the Node.js application.
 
 Key actions performed:
-> Used Node base image
-> Copied application files
-> Installed dependencies
-> Ran tests inside Docker image
-> Exposed application port
+- Used Node base image
+- Copied application files
+- Installed dependencies
+- Ran tests inside Docker image
+- Exposed application port
 
 This ensured consistency across environments.
 
@@ -153,10 +153,10 @@ Pipeline automatically triggers on every push to the main branch.
 ## STEP 9: Automatic Deployment to EC2
 The deploy stage performs the following actions:
 
-> Pulls latest Docker image from Docker Hub
-> Stops old container (if running)
-> Starts a new container with updated image
-> Deployment happens automatically via SSH.
+- Pulls latest Docker image from Docker Hub
+- Stops old container (if running)
+- Starts a new container with updated image
+- Deployment happens automatically via SSH.
 
 ---
 
@@ -170,10 +170,10 @@ http://<EC2_PUBLIC_IP>:8000
 
 ## Security Best Practices Followed
 
-> CI/CD secrets stored as masked variables
-> No credentials pushed to GitHub
->.gitignore used to exclude sensitive files
-> SSH key permissions restricted
+- CI/CD secrets stored as masked variables
+- No credentials pushed to GitHub
+-.gitignore used to exclude sensitive files
+- SSH key permissions restricted
 
 ---
 
